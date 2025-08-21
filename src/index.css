@@ -1,0 +1,178 @@
+@font-face {                                                 /* Definición de la fuente personalizada */
+  font-family: 'MyFont';                                     /* Nombre de la fuente personalizada */
+  src: url("assets/fonts/MyFont.ttf") format("truetype");    /* Ruta a la fuente personalizada */
+  font-weight: normal;                                       /* Peso de la fuente */
+  font-style: normal;                                        /* Estilo de la fuente */
+}
+
+body {
+  background-color: #000000;     /* Color de fondo verde para el body */
+}
+
+h1 {
+  color:white;                      /* Color del título */                  
+  font-family:"MyFont", sans-serif;   /* Fuente personalizada para el título */ 
+  font-size: 46px;                    /* Tamaño de fuente del título */
+}
+
+h2 {
+  color: white;                     /* Color del subtítulo */
+  font-family: "MyFont", sans-serif; /* Fuente personalizada para el subtítulo */
+}
+
+.Semaforo-container {         /* Contenedor principal del semáforo */
+  text-align: center;         /* Centra el contenido */
+  font-family: sans-serif;    /* Fuente sans-serif para el texto */
+  margin-top: 20px;           /* Margen superior para separar del borde */
+} 
+
+.Semaforo {                  /* Contenedor del semáforo */
+  position: relative;        /* Posición relativa para posicionar elementos hijos */
+  width: 600px;              /* Ancho del semáforo */
+  height: 600px;             /* Alto del semáforo */
+  margin: 50px auto;         /* Centra el semáforo horizontalmente */
+  perspective: 1000px;       /* Perspectiva para efectos 3D */
+  background: #2a2a2a;     /* Color de fondo del semáforo */
+  border: 5px solid #111;  /* Borde del semáforo */
+}
+
+
+.road {                      /* Estilos para las carreteras */
+  position: absolute;        /* Posición absoluta para superponer las carreteras */
+  background: #555;        /* Color de fondo de las carreteras */
+  z-index: 1;                /* Z-index para que las carreteras estén detrás de otros elementos */
+}
+.road.vertical {               /* Carretera vertical */
+  width: 120px;                /* Ancho de la carretera vertical */
+  height: 100%;                /* Alto de la carretera vertical */
+  top: 0;                      /* Posición en la parte superior */
+  left: 50%;                   /* Centrado horizontal */
+  transform: translateX(-50%); /* Centrado horizontal con transform */
+}
+.road.horizontal {              /* Carretera horizontal */
+  width: 100%;                  /* Ancho completo de la carretera horizontal */    
+  height: 120px;                /* Alto de la carretera horizontal */
+  top: 50%;                     /* Posición en el centro vertical */
+  left: 0;                      /* Posición en el lado izquierdo */
+  transform: translateY(-50%);  /* Centrado vertical con transform */
+}
+
+
+.crosswalk {                                /* Estilos para los pasos peatonales */
+  position: absolute;                       /* Posición absoluta para superponer los pasos peatonales */               
+  background: repeating-linear-gradient(    /* Fondo con líneas blancas y transparentes */
+    90deg,                                        
+    white 0,                                
+    white 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  z-index: 2;                     /* Z-index para que los pasos peatonales estén encima de las carreteras */
+}
+.crosswalk.top {                        /* Paso peatonal en la parte superior */
+  width: 100px;                         /* Ancho del paso peatonal superior */
+  height: 20px;                         /* Alto del paso peatonal superior */
+  top: 50%;                             /* Posición en el centro vertical */
+  left: 50%;                            /* Centrado horizontal */
+  transform: translate(-50%, -160px);   /* Centrado horizontal y vertical con transform */
+}
+.crosswalk.bottom {                     /* Paso peatonal en la parte inferior */
+  width: 100px;                         /* Ancho del paso peatonal inferior */
+  height: 20px;                         /* Alto del paso peatonal inferior */
+  top: 50%;                             /* Posición en el centro vertical */
+  left: 50%;                            /* Centrado horizontal */
+  transform: translate(-50%, 140px);    /* Centrado horizontal y vertical con transform */
+}
+.crosswalk.left {                           /* Paso peatonal en la parte izquierda */
+  width: 20px;                              /* Ancho del paso peatonal izquierdo */
+  height: 100px;                            /* Alto del paso peatonal izquierdo */
+  top: 50%;                                 /* Posición en el centro vertical */
+  left: 50%;                                /* Centrado horizontal */
+  transform: translate(-160px, -50%);       /* Centrado horizontal y vertical con transform */
+  background: repeating-linear-gradient(    /* Fondo con líneas blancas y transparentes */
+    180deg,
+    white 0,
+    white 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+.crosswalk.right {                             /* Paso peatonal en la parte derecha */
+  width: 20px;                                 /* Ancho del paso peatonal derecho */
+  height: 100px;                               /* Alto del paso peatonal derecho */
+  top: 50%;                                    /* Posición en el centro vertical */
+  left: 50%;
+  transform: translate(140px, -50%);           /* Centrado horizontal y vertical con transform */
+  background: repeating-linear-gradient(       /* Fondo con líneas blancas y transparentes */
+    180deg,
+    white 0,
+    white 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.traffic-wrapper {                            /* Contenedor para los semáforos */
+  position: absolute;                         /* Posición absoluta para superponer los semáforos */
+  z-index: 3;               /* Z-index para que los semáforos estén encima de las carreteras y pasos peatonales */
+}
+.top-left { top: 20px; left: 20px; }          /* Semáforo en la esquina superior izquierda */
+.top-right { top: 20px; right: 20px; }        /* Semáforo en la esquina superior derecha */
+.bottom-left { bottom: 20px; left: 20px; }    /* Semáforo en la esquina inferior izquierda */
+.bottom-right { bottom: 20px; right: 20px; }  /* Semáforo en la esquina inferior derecha */
+
+.traffic-light {                               /* Estilos para el semáforo */
+  background-color: #222;                    /* Color de fondo del semáforo */
+  border-radius: 15px;                         /* Bordes redondeados del semáforo */
+  padding: 10px;                               /* Espaciado interno del semáforo */ 
+  display: flex;                               /* Flexbox para alinear las luces */
+  justify-content: center;                     /* Centra las luces horizontalmente */
+  align-items: center;                         /* Centra las luces verticalmente */
+} 
+.traffic-light.vertical { flex-direction: column; }    /* Semáforo vertical */
+.traffic-light.horizontal { flex-direction: row; }     /* Semáforo horizontal */
+
+/* Luces */
+.light {                                    /* Estilos para las luces del semáforo */
+  width: 50px;                              /* Ancho de las luces */
+  height: 50px;                             /* Alto de las luces */
+  border-radius: 50%;                       /* Bordes redondeados para las luces */
+  margin: 8px;                              /* Margen entre las luces */
+  opacity: 0.3;                             /* Opacidad inicial de las luces */
+  transition: all 0.5s ease;                /* Transición suave para cambios de estado */
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);    /* Sombra para las luces */
+  cursor: pointer;                          /* Cambia el cursor al pasar sobre las luces */
+}
+.light.active {                                 /* Estilos para la luz activa */                 
+  opacity: 1;                                   /* Opacidad completa para la luz activa */
+  box-shadow: 0 0 30px 10px currentColor;       /* Sombra más intensa para la luz activa */
+}
+.light.red { background-color: red; color: red; }               /* Luz roja */
+.light.yellow { background-color: yellow; color: yellow; }      /* Luz amarilla */
+.light.green { background-color: green; color: green; }         /* Luz verde */
+.light.purple { background-color: purple; color: purple; }      /* Luz púrpura */
+
+/* Botón púrpura */
+.purple-btn {                          /* Estilos para el botón púrpura */
+  padding: 15px 25px;                  /* Espaciado interno del botón */
+  font-size: 24px;                     /* Tamaño de fuente del botón */
+  border-radius: 8px;                  /* Bordes redondeados del botón */  
+  border: none;                        /* Sin borde */ 
+  cursor: pointer;                     /* Cambia el cursor al pasar sobre el botón */
+  background-color: #6a0dad;         /* Color de fondo púrpura */
+  color: rgb(255, 255, 255);         /* Color del texto del botón */
+  font-family: "MyFont", sans-serif;   /* Fuente personalizada para el botón */
+  margin-right: 5px;;
+}
+
+.manual-btn {
+  padding: 18px 28px;
+  font-size: 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background-color: #333;
+  color: white;
+  font-family: "MyFont", sans-serif;
+  margin-left: 5px;
+}
